@@ -3,6 +3,7 @@
     "rootNamespace": "RacingExample.Tests",
     "references": [
         "RacingExample",
+        "A3GameRuntime",
         "UnityEngine.TestRunner"
     ],
     "includePlatforms": [
