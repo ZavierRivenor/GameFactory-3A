@@ -263,3 +263,20 @@ Welcome to our WeChat group! Feel free to join us for project discussions, devel
 Third-party engines, models, checkpoints, and any assets fetched from external
 libraries keep their own licences. Verify each provider's terms before shipping
 generated content in a product build.
+
+
+## Environments
+
+GameFactory-3A operates three environments.
+
+| Env | Purpose | Deploy | Data | URL |
+|-----|---------|--------|------|-----|
+| **dev** | Day-to-day dev | On every push | Fresh seed data | dev.GameFactory-3A.example.com |
+| **staging** | Pre-prod verification | On merge to main | Production copy (anonymized) | staging.GameFactory-3A.example.com |
+| **production** | Live service | On tagged release | Real | GameFactory-3A.example.com |
+
+### Promotion Flow
+`dev → staging` (auto on merge) → manual approval → `production` (on tag)
+
+### Secrets Management
+All secrets in environment variables — never hardcoded. Rotate quarterly via Vault.
